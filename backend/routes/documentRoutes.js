@@ -29,8 +29,10 @@ router.get('/', async (req, res) => {
     const documents = await getDocumentsByUser(req.userId);
     res.json(documents || []);
   } catch (err) {
-    console.error('Error fetching documents:', err);
-    res.status(500).json({ error: err.message || 'Failed to fetch documents' });
+    console.error('Upload error:', err.message, 'Cause:', err.cause);
+return res.status(500).json({ error: err.message || 'Upload failed' });
+    // console.error('Error fetching documents:', err);
+    // res.status(500).json({ error: err.message || 'Failed to fetch documents' });
   }
 });
 

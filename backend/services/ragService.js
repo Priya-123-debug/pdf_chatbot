@@ -6,6 +6,12 @@ const { QdrantClient } = require('@qdrant/js-client-rest');
 //
 // Chat completion (summary, Q&A, quiz) -> Groq (free tier, no HF credit limit)
 // Embeddings (text -> vector) -> Hugging Face (separate free quota, unaffected)
+const requiredEnv = ['QDRANT_API_KEY', 'QDRANT_URL','HF_TOKEN','MONGODB_URI','JWT_SECRET','GROQ_API_KEY','API_KEY']; // replace with exact env names in this file
+const missingEnv = requiredEnv.filter((key) => !process.env[key]?.trim());
+
+if (missingEnv.length > 0) {
+  throw new Error(`Missing environment variables: ${missingEnv.join(', ')}`);
+}
 
 const hf = new HfInference(process.env.HF_TOKEN);
 

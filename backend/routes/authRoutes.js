@@ -25,7 +25,7 @@ router.post('/signup', async (req, res) => {
     // never store plain-text passwords — bcrypt hashes + salts it
     const passwordHash = await bcrypt.hash(password, 10);
 
-    // ✅ FIXED: Added 'await' so user resolves to the actual created document
+    //  FIXED: Added 'await' so user resolves to the actual created document
     const user = await createUser({
       id: randomUUID(),
       name,
