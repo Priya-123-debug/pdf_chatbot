@@ -7,8 +7,8 @@ const requiredEnv = [
   'HF_TOKEN',
   'MONGODB_URI',
   'JWT_SECRET',
-  'GROQ_API_KEY',
-  'API_KEY',
+  'GROQ_API_KEY'
+  
 ];
 
 const missingEnv = requiredEnv.filter((key) => !process.env[key]?.trim());
